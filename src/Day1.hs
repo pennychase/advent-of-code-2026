@@ -7,11 +7,8 @@ import Data.Text(Text)
 import qualified Data.Text as T
 import qualified Data.Text.IO as TIO
 import Data.Integer.Conversion(textToInteger)
+import System.Environment
 
-descending_list lines =
-  let
-    (nums, counts) = unzip $ take 3 $ MS.toShrinkingGroupList $ MS.fromList lines
-  in nums
 
 part1 :: [Text] -> Integer
 part1 lines =
@@ -28,7 +25,10 @@ part2 lines =
 
 main :: IO ()
 main = do
-    contents <- TIO.readFile "./data/day1.txt"
+    args <- getArgs
+    let file = "./" <> if null args then "data/day1.txt" else head args
+
+    contents <- TIO.readFile file
     let lines = T.lines contents
 
     print $ "Part 1: " <> show ((part1 lines) :: Integer)
